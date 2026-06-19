@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vault of Fate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">Fantasy Escape Room</p>
+        <h1>The Vault of Fate</h1>
+      </div>
+      <div class="status-panel">
+        <div class="status-pill">Matthew</div>
+        <div class="status-pill" id="letter-count">Letters: 0/5</div>
+      </div>
+    </header>
+    <div class="letter-award" id="letter-award">
+      <span id="letter-award-text">T</span>
+    </div>
+
+    <main>
+      <section class="screen active" id="intro-screen">
+        <div class="intro-panel">
+          <div class="intro-content">
+            <p class="eyebrow">Prologue</p>
+            <h2>Matthew is doomed for the final test...</h2>
+            <p class="intro-text">In order for him to get an A+, he must open the ethereal vault of the final exam. Nevertheless, Ms. Jang, the suspecting math teacher, disseminated all of the magic passwords all over the lands of Trigonometry. Will Matthew be able to succeed?</p>
+            <button class="start-button" id="start-button">Begin the Escape</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="map-screen">
+        <div class="map-panel">
+          <div class="map-overlay"></div>
+          <div class="map-path"></div>
+          <div class="character-token" id="character-token"></div>
+          <div class="map-region region-1 unlocked" data-region="woods">
+            <div class="region-core">
+              <span>🌲</span>
+              <strong>Whispering Woods</strong>
+            </div>
+          </div>
+          <div class="map-region region-2 locked" data-region="reef">
+            <div class="region-core">
+              <span>🌊</span>
+              <strong>Siren's Reef</strong>
+            </div>
+          </div>
+          <div class="map-region region-3 locked" data-region="peaks">
+            <div class="region-core">
+              <span>⛰️</span>
+              <strong>Obsidian Peaks</strong>
+            </div>
+          </div>
+          <div class="map-region region-4 locked" data-region="citadel">
+            <div class="region-core">
+              <span>🏰</span>
+              <strong>Clockwork Citadel</strong>
+            </div>
+          </div>
+          <div class="map-region region-5 locked" data-region="vault">
+            <div class="region-core">
+              <span>🗝️</span>
+              <strong>Ethereal Vault</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="puzzle-screen">
+        <div class="puzzle-frame">
+          <button class="back-button" id="back-button">← Back to Map</button>
+          <div class="region-banner">
+            <div>
+              <p class="eyebrow">Region</p>
+              <h2 id="region-title">Region</h2>
+            </div>
+            <div class="region-letter" id="region-letter">•</div>
+          </div>
+          <div class="puzzle-grid" id="puzzle-grid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="vault-screen">
+        <div class="vault-frame">
+          <button class="back-button" id="vault-back-button">← Back to Map</button>
+          <div class="vault-panel">
+            <div class="vault-door">
+              <div class="vault-door-core">
+                <div class="vault-door-runes"></div>
+                <div class="vault-inputs">
+                  <input maxlength="1" class="vault-letter" data-index="0" />
+                  <input maxlength="1" class="vault-letter" data-index="1" />
+                  <input maxlength="1" class="vault-letter" data-index="2" />
+                  <input maxlength="1" class="vault-letter" data-index="3" />
+                  <input maxlength="1" class="vault-letter" data-index="4" />
+                </div>
+                <button id="vault-submit">Unlock Vault</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
